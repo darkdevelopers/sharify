@@ -21,8 +21,8 @@ class ScraperFactory extends Factory
     {
         return [
             'url' => $this->faker->url,
-            'scraper_typ_id' => $this->faker->randomElement(ScraperTyp::query()->pluck('id')->toArray()),
-            'scraper_status_id' => $this->faker->randomElement(ScraperStatus::query()->pluck('id')->toArray()),
+            'scraper_typ_id' => ScraperTyp::query()->inRandomOrder()->value('id') ?? ScraperTyp::factory(),
+            'scraper_status_id' => ScraperStatus::query()->inRandomOrder()->value('id') ?? ScraperStatus::factory(),
         ];
     }
 }
