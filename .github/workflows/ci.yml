@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # Keep in sync with the PHP version used by Sail (sail php -v)
-  PHP_VERSION: '8.6W'
+  PHP_VERSION: '8.6'
 
 jobs:
   code-quality:
@@ -37,6 +37,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Prepare environment
+        id: prepare
         run: |
           cp .env.example .env
           php artisan key:generate
@@ -45,8 +46,8 @@ jobs:
         run: vendor/bin/php-cs-fixer fix --allow-unsupported-php-version=yes --dry-run --diff
 
       - name: Larastan
-        # Run even if the code style check failed, so both results are visible
-        if: ${{ !cancelled() }}
+        # Run even if the code style check failed, but not if the setup failed
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
   tests:
@@ -98,3 +99,4 @@ jobs:
 
       - name: Run tests
         run: php artisan test --parallel
+
