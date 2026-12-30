@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # Keep in sync with the PHP version used by Sail (sail php -v)
-  PHP_VERSION: '8.4'
+  PHP_VERSION: '8.6W'
 
 jobs:
   code-quality:
