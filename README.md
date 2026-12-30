@@ -1,58 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Project Name
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based web scraper / crawler that extracts specific values from web pages using selectors. It is managed through a Filament backend.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Laravel](https://laravel.com) with [Laravel Sail](https://laravel.com/docs/sail) (Docker)
+- [Filament](https://filamentphp.com) as the backend
+- MariaDB
+- [Mailpit](https://mailpit.axllent.org) for email testing
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Docker with Docker Compose
+- Git
+- WSL2 if you are on Windows
 
-## Learning Laravel
+You do not need PHP or Composer installed locally.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Installation
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Clone the repository:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+   ```bash
+   git clone https://github.com/<user>/<repository>.git
+   cd <repository>
+   ```
 
-## Agentic Development
+2. Install the dependencies (change `php84` if the project uses a different PHP version):
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```bash
+   docker run --rm \
+       -u "$(id -u):$(id -g)" \
+       -v "$(pwd):/var/www/html" \
+       -w /var/www/html \
+       laravelsail/php84-composer:latest \
+       composer install --ignore-platform-reqs
+   ```
+
+3. Create the environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Check the following values in `.env`:
+
+   ```env
+   APP_URL=http://localhost
+
+   DB_CONNECTION=mariadb
+   DB_HOST=mariadb
+   DB_PORT=3306
+   DB_DATABASE=laravel
+   DB_USERNAME=sail
+   DB_PASSWORD=password
+
+   MAIL_MAILER=smtp
+   MAIL_HOST=mailpit
+   MAIL_PORT=1025
+   ```
+
+   `DB_HOST` and `MAIL_HOST` are the names of the services in the Compose file, not `localhost`.
+
+4. Start the containers:
+
+   ```bash
+   ./vendor/bin/sail up -d
+   ```
+
+5. Generate the app key and set up the database:
+
+   ```bash
+   ./vendor/bin/sail artisan key:generate
+   ./vendor/bin/sail artisan migrate
+   ```
+
+6. Create a backend user:
+
+   ```bash
+   ./vendor/bin/sail artisan make:filament-user
+   ```
+
+## Usage
+
+### Backend
+
+The backend is available at <http://localhost/backend>. Log in with the user you created in step 6.
+
+If you set a different `APP_PORT` in `.env`, include it in the address, for example `http://localhost:8080/backend`.
+
+### Emails (Mailpit)
+
+Mailpit catches all emails the application sends locally via SMTP. They are not delivered to real recipients and can be viewed at <http://localhost:8025>.
+
+### Running the Scraper
+
+<!-- TODO: add the command -->
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+./vendor/bin/sail artisan <command>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Selector Examples
 
-## Contributing
+| Value | HTML | CSS selector |
+| --- | --- | --- |
+| Title | `<h1 class="title">…</h1>` | `h1.title` |
+| Price | `<span class="price">…</span>` | `span.price` |
+| Link | `<a class="details" href="…">` | `a.details` |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Useful Commands
 
-## Code of Conduct
+| Command | Purpose |
+| --- | --- |
+| `./vendor/bin/sail up -d` | Start the containers |
+| `./vendor/bin/sail stop` | Stop the containers |
+| `./vendor/bin/sail logs -f` | Follow the logs |
+| `./vendor/bin/sail mariadb` | Open the database console |
+| `./vendor/bin/sail artisan test` | Run the tests |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Troubleshooting
 
-## Security Vulnerabilities
+**`Invalid URI: Host is malformed.`**
+`APP_URL` in `.env` contains an invalid hostname, for example one with spaces or umlauts. If the error persists after you fix it, delete `bootstrap/cache/config.php`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**`Connection refused` when connecting to the database**
+Make sure that `DB_HOST=mariadb` is set and the containers are running (`./vendor/bin/sail ps`).
 
-## License
+**`Access denied` after changing the credentials**
+MariaDB only applies the credentials on first start. The following commands reset the database and **delete all data in the Sail volumes**:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+./vendor/bin/sail down -v
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan migrate
+```
+
+**Port already in use**
+Set different ports in `.env`, for example `APP_PORT=8080`, `FORWARD_DB_PORT=3307`, `FORWARD_MAILPIT_PORT=1026` or `FORWARD_MAILPIT_DASHBOARD_PORT=8026`.
+
+## Disclaimer
+
+Please respect the terms of service and the `robots.txt` of each website, and leave a reasonable delay between requests.
