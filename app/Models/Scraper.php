@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -18,19 +19,36 @@ class Scraper extends Model
     use SoftDeletes;
     use HasUuids;
 
-    /**
-     * @return HasMany<ScraperTyp, $this>
-     */
-    public function scraperTyps(): HasMany
+    protected static function booted(): void
     {
-        return $this->hasMany(ScraperTyp::class);
+        static::creating(function (Scraper $scraper): void {
+            $scraper->scraper_status_id ??= ScraperStatus::query()
+                ->where('name', 'pending')
+                ->valueOrFail('id');
+        });
     }
 
     /**
-     * @return HasMany<ScraperStatus, $this>
+     * @return BelongsTo<ScraperTyp, $this>
      */
-    public function scraperStatus(): HasMany
+    public function scraperTyp(): BelongsTo
     {
-        return $this->hasMany(ScraperStatus::class);
+        return $this->belongsTo(ScraperTyp::class);
+    }
+
+    /**
+     * @return BelongsTo<ScraperStatus, $this>
+     */
+    public function scraperStatus(): BelongsTo
+    {
+        return $this->belongsTo(ScraperStatus::class);
+    }
+
+    /**
+     * @return HasMany<ScraperSelector, $this>
+     */
+    public function scraperSelectors(): HasMany
+    {
+        return $this->hasMany(ScraperSelector::class);
     }
 }

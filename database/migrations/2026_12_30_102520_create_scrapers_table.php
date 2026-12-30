@@ -16,7 +16,7 @@ return new class extends Migration
             $table->text('url');
             $table->foreignUuid('scraper_typ_id')->constrained()->cascadeOnDelete();
             $table->foreignUuid('scraper_status_id')->constrained()->cascadeOnDelete();
-            $table->dateTime('scraped_at');
+            $table->dateTime('scraped_at')->nullable(true);
             $table->timestamps();
             $table->softDeletes();
         });

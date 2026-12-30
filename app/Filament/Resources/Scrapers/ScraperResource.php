@@ -20,10 +20,10 @@ class ScraperResource extends Resource
 {
     protected static ?string $model = Scraper::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Scraper';
-
+    
     protected static string|\UnitEnum|null $navigationGroup = 'Scraper';
 
     public static function form(Schema $schema): Schema

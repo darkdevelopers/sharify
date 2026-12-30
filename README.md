@@ -28,7 +28,13 @@ You do not need PHP or Composer installed locally.
    cd <repository>
    ```
 
-2. Install the dependencies (change `php84` if the project uses a different PHP version):
+2. Install the dependencies. This is required once after cloning, because Sail itself lives in the `vendor` directory:
+
+   ```bash
+   composer install
+   ```
+
+   Without PHP and Composer installed locally, use Docker instead (change `php84` if the project uses a different PHP version):
 
    ```bash
    docker run --rm \
@@ -74,8 +80,10 @@ You do not need PHP or Composer installed locally.
 
    ```bash
    ./vendor/bin/sail artisan key:generate
-   ./vendor/bin/sail artisan migrate
+   ./vendor/bin/sail artisan migrate --seed
    ```
+
+   `--seed` creates the required base data, such as the scraper statuses.
 
 6. Create a backend user:
 
@@ -119,6 +127,9 @@ Mailpit catches all emails the application sends locally via SMTP. They are not 
 | `./vendor/bin/sail stop` | Stop the containers |
 | `./vendor/bin/sail logs -f` | Follow the logs |
 | `./vendor/bin/sail mariadb` | Open the database console |
+| `./vendor/bin/sail artisan db:seed` | Run all seeders |
+| `./vendor/bin/sail artisan db:seed --class=ScraperStatusSeeder` | Run a single seeder |
+| `./vendor/bin/sail artisan migrate:fresh --seed` | Rebuild and seed the database (**deletes all data**) |
 | `./vendor/bin/sail artisan test` | Run the tests |
 
 ## Code Quality
@@ -148,7 +159,7 @@ MariaDB only applies the credentials on first start. The following commands rese
 ```bash
 ./vendor/bin/sail down -v
 ./vendor/bin/sail up -d
-./vendor/bin/sail artisan migrate
+./vendor/bin/sail artisan migrate --seed
 ```
 
 **Port already in use**
