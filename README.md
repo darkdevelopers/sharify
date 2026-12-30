@@ -8,6 +8,8 @@ A Laravel-based web scraper / crawler that extracts specific values from web pag
 - [Filament](https://filamentphp.com) as the backend
 - MariaDB
 - [Mailpit](https://mailpit.axllent.org) for email testing
+- [PHP CS Fixer](https://cs.symfony.com) for a consistent code style
+- [Larastan](https://github.com/larastan/larastan) for static analysis (PHPStan for Laravel)
 
 ## Requirements
 
@@ -118,6 +120,19 @@ Mailpit catches all emails the application sends locally via SMTP. They are not 
 | `./vendor/bin/sail logs -f` | Follow the logs |
 | `./vendor/bin/sail mariadb` | Open the database console |
 | `./vendor/bin/sail artisan test` | Run the tests |
+
+## Code Quality
+
+```bash
+# Check the code style without changing files
+./vendor/bin/sail bin php-cs-fixer fix --allow-unsupported-php-version=yes --dry-run --diff
+
+# Fix the code style automatically
+./vendor/bin/sail bin php-cs-fixer fix --allow-unsupported-php-version=yes
+
+# Run static analysis with Larastan
+./vendor/bin/sail bin phpstan analyse
+```
 
 ## Troubleshooting
 
