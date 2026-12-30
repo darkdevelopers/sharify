@@ -33,9 +33,17 @@ trait PicksSelectorTrait
 
     public function addSelector(string $selector, string $text): void
     {
-        $this->data['scraperSelectors'][(string) Str::uuid()] = [
+        $selectors = $this->data['scraperSelectors'] ?? [];
+
+        if (! is_array($selectors)) {
+            $selectors = [];
+        }
+
+        $selectors[(string) Str::uuid()] = [
             'name' => Str::limit($text, 40),
             'selector' => $selector,
         ];
+
+        $this->data['scraperSelectors'] = $selectors;
     }
 }

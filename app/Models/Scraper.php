@@ -24,7 +24,8 @@ class Scraper extends Model
         static::creating(function (Scraper $scraper): void {
             $scraper->scraper_status_id ??= ScraperStatus::query()
                 ->where('name', 'pending')
-                ->valueOrFail('id');
+                ->firstOrFail()
+                ->id;
         });
     }
 
