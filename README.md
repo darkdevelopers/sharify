@@ -1,4 +1,4 @@
-# Project Name
+# Sharify
 
 A Laravel-based web scraper / crawler that extracts specific values from web pages using selectors. It is managed through a Filament backend.
 
