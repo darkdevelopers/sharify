@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ScraperResults\Pages;
 
 use App\Filament\Resources\ScraperResults\ScraperResultResource;
-use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewScraperResult extends ViewRecord
@@ -13,7 +14,7 @@ class ViewScraperResult extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            // 
+            //
         ];
     }
 }

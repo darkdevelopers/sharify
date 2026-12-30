@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Scrapers\Pages;
 
 use App\Filament\Concerns\PicksSelectorTrait;
@@ -12,7 +14,7 @@ use Filament\Resources\Pages\EditRecord;
 class EditScraper extends EditRecord
 {
     use PicksSelectorTrait;
-    
+
     protected static string $resource = ScraperResource::class;
 
     protected function getHeaderActions(): array

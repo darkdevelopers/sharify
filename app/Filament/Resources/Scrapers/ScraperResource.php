@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Scrapers;
 
 use App\Filament\Resources\Scrapers\Pages\CreateScraper;
@@ -15,6 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class ScraperResource extends Resource
 {
@@ -23,8 +26,8 @@ class ScraperResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Scraper';
-    
-    protected static string|\UnitEnum|null $navigationGroup = 'Scraper';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Scraper';
 
     public static function form(Schema $schema): Schema
     {

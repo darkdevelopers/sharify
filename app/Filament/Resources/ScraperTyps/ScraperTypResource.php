@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ScraperTyps;
 
 use App\Filament\Resources\ScraperTyps\Pages\CreateScraperTyp;
@@ -15,6 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class ScraperTypResource extends Resource
 {
@@ -24,7 +27,7 @@ class ScraperTypResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Scraper Typ';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Scraper Admin Options';
+    protected static string|UnitEnum|null $navigationGroup = 'Scraper Admin Options';
 
     public static function form(Schema $schema): Schema
     {

@@ -1,9 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ScraperResults;
 
-use App\Filament\Resources\ScraperResults\Pages\CreateScraperResult;
-use App\Filament\Resources\ScraperResults\Pages\EditScraperResult;
 use App\Filament\Resources\ScraperResults\Pages\ListScraperResults;
 use App\Filament\Resources\ScraperResults\Pages\ViewScraperResult;
 use App\Filament\Resources\ScraperResults\Schemas\ScraperResultForm;
@@ -15,6 +15,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ScraperResultResource extends Resource
 {
@@ -24,7 +25,7 @@ class ScraperResultResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Scraper Result';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Scraper';
+    protected static string|UnitEnum|null $navigationGroup = 'Scraper';
 
     public static function form(Schema $schema): Schema
     {

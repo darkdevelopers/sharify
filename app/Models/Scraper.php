@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Database\Factories\ScraperFactory;
@@ -16,8 +18,8 @@ class Scraper extends Model
 {
     /** @use HasFactory<ScraperFactory> */
     use HasFactory;
-    use SoftDeletes;
     use HasUuids;
+    use SoftDeletes;
 
     protected static function booted(): void
     {

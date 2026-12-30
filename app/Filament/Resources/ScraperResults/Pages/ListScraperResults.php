@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ScraperResults\Pages;
 
 use App\Filament\Resources\ScraperResults\ScraperResultResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListScraperResults extends ListRecords
@@ -13,7 +14,7 @@ class ListScraperResults extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            // 
+            //
         ];
     }
 }

@@ -1,14 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\ScraperTyp;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ScraperTypSeeder extends Seeder
 {
-    /** @var string[] $typs */
+    /** @var string[] */
     private array $typs = ['HTTP', 'Browser', 'Discovery'];
 
     /**
@@ -16,7 +17,7 @@ class ScraperTypSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach($this->typs as $typ){
+        foreach ($this->typs as $typ) {
             ScraperTyp::factory()->create([
                 'name' => $typ,
             ]);

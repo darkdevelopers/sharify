@@ -1,14 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\ScraperStatus;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ScraperStatusSeeder extends Seeder
 {
-    /** @var string[] $statuses */
+    /** @var string[] */
     private array $statuses = ['pending', 'done', 'error'];
 
     /**
@@ -16,7 +17,7 @@ class ScraperStatusSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach($this->statuses as $status){
+        foreach ($this->statuses as $status) {
             ScraperStatus::factory()->create([
                 'name' => $status,
             ]);

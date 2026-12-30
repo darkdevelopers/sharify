@@ -1,16 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Scrapers\Schemas;
 
-use App\Models\ScraperStatus;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Repeater\TableColumn;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Schemas\Schema;
 use Filament\Schemas\Components\View;
+use Filament\Schemas\Schema;
 
 class ScraperForm
 {
@@ -39,7 +38,7 @@ class ScraperForm
                         TextInput::make('selector')->required(),
                     ])
                     ->defaultItems(0)
-                    ->columnSpanFull(), 
+                    ->columnSpanFull(),
             ]);
     }
 }
