@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable('url', 'scraper_typ_id', 'scraper_status_id')]
+#[Fillable('url', 'scraper_typ_id', 'scraper_status_id', 'scraped_at')]
 class Scraper extends Model
 {
     /** @use HasFactory<ScraperFactory> */
