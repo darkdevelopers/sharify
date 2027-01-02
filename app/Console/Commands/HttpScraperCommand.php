@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Console\Commands;
 
 use App\Jobs\HttpScraperJob;
@@ -9,7 +11,6 @@ use App\Models\ScraperTyp;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[Signature('sharify:http-scraper')]
 #[Description('Scraped all urls with scrape typ http')]
@@ -23,17 +24,17 @@ class HttpScraperCommand extends Command
         /**
          * @var int|null $scraperTypId
          */
-        $scraperTypId = ScraperTyp::where('name','http')->first()?->id;
-        if($scraperTypId === null) {
+        $scraperTypId = ScraperTyp::where('name', 'http')->first()?->id;
+        if ($scraperTypId === null) {
             return;
         }
 
         /**
          * @var int|null $scraperStatusId
          */
-        $scraperStatusId = ScraperStatus::where('name','pending')->first()?->id;
-        $scraperStatusDoneId = ScraperStatus::where('name','done')->first()?->id;
-        if($scraperStatusId === null || $scraperStatusDoneId === null) {
+        $scraperStatusId = ScraperStatus::where('name', 'pending')->first()?->id;
+        $scraperStatusDoneId = ScraperStatus::where('name', 'done')->first()?->id;
+        if ($scraperStatusId === null || $scraperStatusDoneId === null) {
             return;
         }
 
@@ -43,7 +44,7 @@ class HttpScraperCommand extends Command
         $scrapers = Scraper::with(['scraperSelectors'])->where('scraper_status_id', $scraperStatusId)->where('scraper_typ_id', $scraperTypId);
         //$scrapers->update(['scraper_status_id' => $scraperStatusDoneId]);
 
-        foreach($scrapers->lazy() as $scraper) {
+        foreach ($scrapers->lazy() as $scraper) {
             $this->info($scraper->url);
             HttpScraperJob::dispatch($scraper)->onQueue('http-scraper');
         }

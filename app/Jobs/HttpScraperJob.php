@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Jobs;
 
 use App\Models\Scraper;
@@ -8,7 +10,6 @@ use Illuminate\Foundation\Queue\Queueable;
 use Log;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpClient\HttpClient;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class HttpScraperJob implements ShouldQueue
 {
@@ -31,13 +32,13 @@ class HttpScraperJob implements ShouldQueue
 
         $httpClientInterface = HttpClient::createForBaseUri($this->scraper->url);
         $response = $httpClientInterface->request('GET', $this->scraper->url);
-        if($response->getStatusCode() != 200){
+        if ($response->getStatusCode() != 200) {
             Log::error(sprintf('[%s] Can\'t get crawled StatusCode: %d', $this->scraper->url, $response->getStatusCode()));
         }
 
         $crawler = new Crawler($response->getContent());
 
-        foreach($this->scraper->scraperSelectors as $selector){
+        foreach ($this->scraper->scraperSelectors as $selector) {
             Log::debug($selector);
             $result[$selector->name] = $crawler->filter($selector->selector)->text();
         }
