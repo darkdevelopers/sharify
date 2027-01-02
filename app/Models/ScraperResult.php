@@ -27,4 +27,11 @@ class ScraperResult extends Model
     {
         return $this->belongsTo(Scraper::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'result' => 'array',
+        ];
+    }
 }

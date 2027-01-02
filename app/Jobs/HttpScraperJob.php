@@ -46,7 +46,7 @@ class HttpScraperJob implements ShouldQueue
 
         ScraperResult::factory()->create([
             'scraper_id' => $this->scraper->id,
-            'result' => $result,
+            'result' => json_encode($result),
         ]);
     }
 }

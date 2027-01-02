@@ -42,7 +42,7 @@ class HttpScraperCommand extends Command
          * @var Scraper $scrapers
          */
         $scrapers = Scraper::with(['scraperSelectors'])->where('scraper_status_id', $scraperStatusId)->where('scraper_typ_id', $scraperTypId);
-        //$scrapers->update(['scraper_status_id' => $scraperStatusDoneId]);
+        $scrapers->update(['scraper_status_id' => $scraperStatusDoneId]);
 
         foreach ($scrapers->lazy() as $scraper) {
             $this->info($scraper->url);
