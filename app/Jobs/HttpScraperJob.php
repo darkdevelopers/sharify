@@ -8,6 +8,7 @@ use App\Models\Scraper;
 use App\Models\ScraperResult;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Carbon;
 use Log;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpClient\HttpClient;
@@ -57,6 +58,7 @@ class HttpScraperJob implements ShouldQueue
 
         $this->scraper->update([
             'scraper_status_id' => $this->statusDoneId,
+            'scraped_at' => Carbon::now(),
         ]);
     }
 }
