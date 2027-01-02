@@ -19,7 +19,7 @@ class HttpScraperJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(private Scraper $scraper)
+    public function __construct(private Scraper $scraper, private string $statusDoneId, private string $statusErrorId)
     {
         //
     }
@@ -35,6 +35,12 @@ class HttpScraperJob implements ShouldQueue
         $response = $httpClientInterface->request('GET', $this->scraper->url);
         if ($response->getStatusCode() != 200) {
             Log::error(sprintf('[%s] Can\'t get crawled StatusCode: %d', $this->scraper->url, $response->getStatusCode()));
+
+            $this->scraper->update([
+                'scraper_status_id' => $this->statusErrorId,
+            ]);
+
+            return;
         }
 
         $crawler = new Crawler($response->getContent());
@@ -44,9 +50,13 @@ class HttpScraperJob implements ShouldQueue
             $result[$selector->name] = $crawler->filter($selector->selector)->text();
         }
 
-        ScraperResult::factory()->create([
+        ScraperResult::create([
             'scraper_id' => $this->scraper->id,
-            'result' => json_encode($result),
+            'result' => $result,
+        ]);
+
+        $this->scraper->update([
+            'scraper_status_id' => $this->statusDoneId,
         ]);
     }
 }
