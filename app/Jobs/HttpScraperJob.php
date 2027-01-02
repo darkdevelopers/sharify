@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Models\Scraper;
+use App\Models\ScraperResult;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Log;
@@ -43,6 +44,9 @@ class HttpScraperJob implements ShouldQueue
             $result[$selector->name] = $crawler->filter($selector->selector)->text();
         }
 
-        Log::debug($result);
+        ScraperResult::factory()->create([
+            'scraper_id' => $this->scraper->id,
+            'result' => $result,
+        ]);
     }
 }

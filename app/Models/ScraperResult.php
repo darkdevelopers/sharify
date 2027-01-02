@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Database\Factories\ScraperResultFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable('result')]
+#[Fillable('result', 'scraper_id')]
 class ScraperResult extends Model
 {
+    /** @use HasFactory<ScraperResultFactory> */
+    use HasFactory;
     use HasUuids;
     use SoftDeletes;
 
