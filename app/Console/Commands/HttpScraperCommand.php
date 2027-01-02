@@ -29,16 +29,20 @@ class HttpScraperCommand extends Command
             return;
         }
 
+        /**
+         * @var int|null $scraperStatusId
+         */
+        $scraperStatusId = ScraperStatus::where('name', 'pending')->first()?->id;
         $scraperStatusDoneId = ScraperStatus::where('name', 'done')->first()?->id;
         $scraperStatusErrorId = ScraperStatus::where('name', 'error')->first()?->id;
-        if ($scraperStatusDoneId === null || $scraperStatusErrorId === null) {
+        if ($scraperStatusId === null || $scraperStatusDoneId === null || $scraperStatusErrorId === null) {
             return;
         }
 
         /**
          * @var Scraper $scrapers
          */
-        $scrapers = Scraper::with(['scraperSelectors'])->where('scraper_typ_id', $scraperTypId)->whereNull('scraped_at');
+        $scrapers = Scraper::with(['scraperSelectors'])->where('scraper_status_id', $scraperStatusId)->where('scraper_typ_id', $scraperTypId)->whereNull('scraped_at');
 
         foreach ($scrapers->lazy() as $scraper) {
             $this->info($scraper->url);
